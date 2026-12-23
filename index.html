@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notion — Ведутся технические работы</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Настройка шрифта Inter и темной темы через класс -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'spin-reverse-slow': 'spinReverse 9s linear infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        spinReverse: {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-100/60 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/80 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 flex flex-col justify-between p-4 sm:p-6">
+
+    <!-- Верхняя панель с переключателем темы -->
+    <header class="w-full max-w-4xl mx-auto flex justify-end pt-2 pb-4">
+        <button id="themeToggle" type="button" aria-label="Переключить тему"
+            class="p-2.5 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <!-- Иконка солнца (показывается в темной теме) -->
+            <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <!-- Иконка луны (показывается в светлой теме) -->
+            <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Основной контейнер -->
+    <main class="w-full max-w-2xl mx-auto my-auto">
+        <div class="bg-white/85 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-white/60 dark:border-slate-800 shadow-2xl shadow-indigo-500/10 dark:shadow-black/40 p-6 sm:p-10 md:p-12 text-center transition-all duration-300">
+
+            <!-- Логотип и название проекта -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 mb-6 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-extrabold text-base leading-none select-none">N</span>
+                <span class="font-bold text-slate-900 dark:text-white tracking-tight text-lg">Notion</span>
+            </div>
+
+            <!-- Анимированная SVG-иллюстрация (шестерёнки и гаечный ключ) -->
+            <div class="relative w-32 h-28 mx-auto mb-6 flex items-center justify-center animate-float">
+                <!-- Декоративное свечение -->
+                <div class="absolute inset-0 bg-indigo-500/15 dark:bg-indigo-400/20 blur-2xl rounded-full"></div>
+                
+                <!-- Большая шестерёнка -->
+                <svg class="w-20 h-20 text-indigo-600 dark:text-indigo-400 animate-spin-slow relative -left-3 top-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+                </svg>
+
+                <!-- Малая шестерёнка -->
+                <svg class="w-12 h-12 text-sky-500 dark:text-sky-400 animate-spin-reverse-slow relative -left-5 -top-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+                </svg>
+
+                <!-- Бейдж с гаечным ключом -->
+                <div class="absolute bottom-1 right-6 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg border border-slate-100 dark:border-slate-700 text-amber-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Заголовок и подзаголовок -->
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 mb-4">
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                Плановое обновление
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+                Ведутся технические работы
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-lg mx-auto leading-relaxed mb-8">
+                Мы обновляем Notion, чтобы сделать его ещё быстрее, удобнее и надёжнее. Совсем скоро мы вернёмся в строй. Спасибо за ваше терпение!
+            </p>
+
+            <!-- Таймер обратного отсчёта -->
+            <div class="mb-8">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">
+                    Ориентировочное время запуска через
+                </p>
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-sm mx-auto">
+                    <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <div id="hours" class="text-2xl sm:text-4xl font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">00</div>
+                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">часов</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <div id="minutes" class="text-2xl sm:text-4xl font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">30</div>
+                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">минут</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <div id="seconds" class="text-2xl sm:text-4xl font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">00</div>
+                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">секунд</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопка обновления -->
+            <div>
+                <button id="refreshBtn" type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+                    <svg id="refreshIcon" class="w-5 h-5 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>Обновить страницу</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="w-full max-w-4xl mx-auto text-center py-4 text-xs text-slate-400 dark:text-slate-500">
+        &copy; 2026 Notion. Все права защищены.
+    </footer>
+
+    <!-- Скрипты логики таймера, темы и кнопки -->
+    <script>
+        (function () {
+            // 1. Управление светлой/тёмной темой
+            const html = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const sunIcon = document.getElementById('sunIcon');
+            const moonIcon = document.getElementById('moonIcon');
+
+            function updateThemeIcons(isDark) {
+                if (isDark) {
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                } else {
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                }
+            }
+
+            // Определение системной темы при загрузке
+            const savedTheme = localStorage.getItem('maintenance-theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+
+            if (initialDark) {
+                html.classList.add('dark');
+            }
+            updateThemeIcons(initialDark);
+
+            themeToggle.addEventListener('click', () => {
+                const isDark = html.classList.toggle('dark');
+                localStorage.setItem('maintenance-theme', isDark ? 'dark' : 'light');
+                updateThemeIcons(isDark);
+            });
+
+            // 2. Интерактивный таймер обратного отсчёта (30 минут)
+            const totalSecondsStart = 30 * 60;
+            const endTime = Date.now() + totalSecondsStart * 1000;
+
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            function pad(num) {
+                return String(num).padStart(2, '0');
+            }
+
+            function updateTimer() {
+                const remaining = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+                const h = Math.floor(remaining / 3600);
+                const m = Math.floor((remaining % 3600) / 60);
+                const s = remaining % 60;
+
+                hoursEl.textContent = pad(h);
+                minutesEl.textContent = pad(m);
+                secondsEl.textContent = pad(s);
+
+                if (remaining <= 0) {
+                    clearInterval(timerInterval);
+                }
+            }
+
+            updateTimer();
+            const timerInterval = setInterval(updateTimer, 1000);
+
+            // 3. Кнопка обновления страницы с анимацией
+            const refreshBtn = document.getElementById('refreshBtn');
+            const refreshIcon = document.getElementById('refreshIcon');
+
+            refreshBtn.addEventListener('click', () => {
+                refreshIcon.classList.add('rotate-180');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 250);
+            });
+        })();
+    </script>
+</body>
+</html>
